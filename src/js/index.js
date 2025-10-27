@@ -3,6 +3,7 @@ import Search from "./model/search";
 import { elements, renderLoader, clearLoader } from "./view/base.js";
 
 import * as searchView from "./view/searchView";
+import Recipe from "./model/recipe.js";
 const state = {};
 
 /**
@@ -33,3 +34,13 @@ elements.searchForm.addEventListener("submit", (e) => {
   e.preventDefault();
   controlSearch();
 });
+elements.pageButtons.addEventListener("click", (e) => {
+  const btn = e.target.closest(".btn-inline");
+  if (btn) {
+    const gotoPageNumber = parseInt(btn.dataset.goto, 10);
+    searchView.clearSearchResult();
+    searchView.renderRecipes(state.search.result, gotoPageNumber);
+  }
+});
+const r = new Recipe(47746);
+r.getRecipe();

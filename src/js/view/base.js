@@ -3,6 +3,8 @@ export const elements = {
   searchInput: document.querySelector(".search__field"),
   searchResultList: document.querySelector(".results__list"),
   searchResDiv: document.querySelector(".results"),
+
+  pageButtons: document.querySelector(".results__pages"),
 };
 export const elementStrings = {
   loader: "loader",
