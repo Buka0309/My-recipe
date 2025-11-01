@@ -7,10 +7,16 @@ module.exports = {
   output: {
     filename: "js/main.js",
     path: path.resolve(__dirname, "docs"),
+    clean: true, // build бүрт docs-ийг цэвэрлэнэ (optional)
   },
   devtool: "inline-source-map",
   devServer: {
-    static: "./docs",
+    static: {
+      directory: path.resolve(__dirname, "docs"),
+    },
+    open: true, // сервер ажиллахад browser автоматаар нээнэ
+    compress: true,
+    port: 9000,
   },
   plugins: [
     new HtmlWebpackPlugin({
@@ -18,17 +24,15 @@ module.exports = {
       template: "src/index.html",
     }),
   ],
-  mode: "production",
   module: {
     rules: [
       {
-        test: /\.(?:js|mjs|cjs)$/,
+        test: /\.m?js$/,
         exclude: /node_modules/,
         use: {
           loader: "babel-loader",
           options: {
-            targets: "defaults",
-            presets: [["@babel/preset-env"]],
+            presets: ["@babel/preset-env"],
           },
         },
       },
